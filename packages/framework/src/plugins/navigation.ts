@@ -22,14 +22,28 @@ const menuActions = menuActionsImport as unknown as ActionCreators;
 /**
  * Convert screenset menu configuration to MenuItem[] for the menu slice.
  * Preserves children for nested menu support.
+ * Filters out items that are already children of other items to avoid duplicates.
  */
 function buildMenuItems(screenset: ScreensetDefinition): MenuItem[] {
-  return screenset.menu.map((item) => ({
-    id: item.menuItem.screenId ?? item.menuItem.id,
-    label: item.menuItem.label,
-    icon: item.menuItem.icon,
-    children: item.menuItem.children,
-  }));
+  // Collect all child IDs to filter them out from top-level menu
+  const childIds = new Set<string>();
+  screenset.menu.forEach((item) => {
+    if (item.menuItem.children) {
+      item.menuItem.children.forEach((child) => {
+        childIds.add(child.screenId ?? child.id);
+      });
+    }
+  });
+
+  // Filter out items that are children of other items
+  return screenset.menu
+    .filter((item) => !childIds.has(item.menuItem.screenId ?? item.menuItem.id))
+    .map((item) => ({
+      id: item.menuItem.screenId ?? item.menuItem.id,
+      label: item.menuItem.label,
+      icon: item.menuItem.icon,
+      children: item.menuItem.children,
+    }));
 }
 
 // Define navigation events for module augmentation
