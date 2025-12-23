@@ -21,12 +21,14 @@ const menuActions = menuActionsImport as unknown as ActionCreators;
 
 /**
  * Convert screenset menu configuration to MenuItem[] for the menu slice.
+ * Preserves children for nested menu support.
  */
 function buildMenuItems(screenset: ScreensetDefinition): MenuItem[] {
   return screenset.menu.map((item) => ({
     id: item.menuItem.screenId ?? item.menuItem.id,
     label: item.menuItem.label,
     icon: item.menuItem.icon,
+    children: item.menuItem.children,
   }));
 }
 

@@ -16,10 +16,10 @@ export const demoScreenset: ScreensetConfig = {
   defaultScreen: 'helloworld',
   menu: [
     {
-      menuItem: { 
-        id: 'helloworld', 
-        label: 'screen.demo.helloworld:title', 
-        icon: 'demo:home' 
+      menuItem: {
+        id: 'helloworld',
+        label: 'screen.demo.helloworld:title',
+        icon: 'demo:home'
       },
       screen: () => import('./screens/helloworld/HelloWorldScreen'),
     },
@@ -29,15 +29,15 @@ export const demoScreenset: ScreensetConfig = {
         label: 'Components',
         icon: 'demo:components',
         children: [
-          { 
-            id: 'actions', 
-            label: 'Actions', 
-            screenId: 'actions' 
+          {
+            id: 'actions',
+            label: 'Actions',
+            screenId: 'actions'
           },
-          { 
-            id: 'forms', 
-            label: 'Forms', 
-            screenId: 'forms' 
+          {
+            id: 'forms',
+            label: 'Forms',
+            screenId: 'forms'
           },
         ],
       },

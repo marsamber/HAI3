@@ -74,6 +74,7 @@ export interface MenuState {
   collapsed: boolean;
   items: MenuItem[];
   visible: boolean;
+  expandedItems: string[];
 }
 
 /** Sidebar position */
