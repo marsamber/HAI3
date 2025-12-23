@@ -12,9 +12,10 @@ const initialState: MenuState = {
   collapsed: false,
   items: [],
   visible: true,
+  expandedItems: [],
 };
 
-const { slice, toggleMenu, setMenuCollapsed, setMenuItems, setMenuVisible, setMenuConfig } = createSlice({
+const { slice, toggleMenu, setMenuCollapsed, setMenuItems, setMenuVisible, setMenuConfig, toggleMenuItem, setExpandedItems } = createSlice({
   name: SLICE_KEY,
   initialState,
   reducers: {
@@ -33,11 +34,23 @@ const { slice, toggleMenu, setMenuCollapsed, setMenuItems, setMenuVisible, setMe
     setMenuConfig: (state, action: ReducerPayload<Partial<MenuState>>) => {
       return { ...state, ...action.payload };
     },
+    toggleMenuItem: (state, action: ReducerPayload<string>) => {
+      const itemId = action.payload;
+      const index = state.expandedItems.indexOf(itemId);
+      if (index > -1) {
+        state.expandedItems.splice(index, 1);
+      } else {
+        state.expandedItems.push(itemId);
+      }
+    },
+    setExpandedItems: (state, action: ReducerPayload<string[]>) => {
+      state.expandedItems = action.payload;
+    },
   },
 });
 
 export const menuSlice = slice;
-export { toggleMenu, setMenuCollapsed, setMenuItems, setMenuVisible, setMenuConfig };
-export const menuActions = { toggleMenu, setMenuCollapsed, setMenuItems, setMenuVisible, setMenuConfig };
+export { toggleMenu, setMenuCollapsed, setMenuItems, setMenuVisible, setMenuConfig, toggleMenuItem, setExpandedItems };
+export const menuActions = { toggleMenu, setMenuCollapsed, setMenuItems, setMenuVisible, setMenuConfig, toggleMenuItem, setExpandedItems };
 
 export default slice.reducer;
