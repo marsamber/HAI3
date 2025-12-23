@@ -125,6 +125,22 @@ export const demoScreenset: ScreensetConfig = {
       },
       screen: () => import('./screens/profile/ProfileScreen'),
     },
+    {
+      menuItem: {
+        id: PROFILE_SCREEN_ID,
+        label: `screenset.${DEMO_SCREENSET_ID}:screens.${PROFILE_SCREEN_ID}.title`,
+        icon: USER_ICON_ID,
+      },
+      screen: () => import('./screens/profile/ProfileScreen'),
+    },
+    {
+      menuItem: {
+        id: UI_KIT_ELEMENTS_SCREEN_ID,
+        label: `screenset.${DEMO_SCREENSET_ID}:screens.${UI_KIT_ELEMENTS_SCREEN_ID}.title`,
+        icon: SHADCN_ICON_ID,
+      },
+      screen: () => import('./screens/uikit/UIKitElementsScreen'),
+    },
   ],
 };
 
